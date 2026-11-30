@@ -1,0 +1,6 @@
+channel,customers,orders_per_customer,gmv_per_customer,revenue_per_customer,cac_uah,revenue_minus_cac,revenue_to_cac
+tiktok,969,3.0,1733.15,348.49,413.77,-65.28,0.84
+instagram,1519,5.54,3207.37,665.99,365.8,300.19,1.82
+google_ads,1529,7.83,4503.6,959.18,402.95,556.23,2.38
+organic,2108,9.53,5475.25,1178.78,0.0,1178.78,
+referral,875,13.18,7583.33,1590.34,100.0,1490.34,15.9

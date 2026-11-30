@@ -1,0 +1,18 @@
+block,segment,orders,rated_orders,avg_rating,cancelled_orders,share
+1 rating: on time vs late,on time,37470,16811,4.51,,
+1 rating: on time vs late,late,15205,6736,3.35,,
+1 rating: on time vs late,no delivery time,19,10,4.3,,
+2 rating by lateness,on time,37470,16811,4.51,,
+2 rating by lateness,late up to 10 min,11228,5002,3.46,,
+2 rating by lateness,late 10-20 min,3456,1522,3.09,,
+2 rating by lateness,late over 20 min,521,212,2.56,,
+2 rating by lateness,no delivery time,19,10,4.3,,
+3 cancel share by weather,snow,4760,,,309,0.0649
+3 cancel share by weather,no weather data,163,,,7,0.0429
+3 cancel share by weather,rain,9384,,,379,0.0404
+3 cancel share by weather,clear,26155,,,1036,0.0396
+3 cancel share by weather,cloudy,14476,,,513,0.0354
+4 cancel reasons,customer_changed_mind,,,,918,0.4091
+4 cancel reasons,long_wait,,,,653,0.291
+4 cancel reasons,courier_not_found,,,,344,0.1533
+4 cancel reasons,restaurant_closed,,,,329,0.1466

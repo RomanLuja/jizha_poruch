@@ -21,7 +21,7 @@
 
   4. КАРТИНКИ (кладіть у ту саму папку, що й index.html):
        logo.png          – логотип (титульний і фінальний слайд)
-       er-diagram.png    – ER-діаграма (слайд 3)
+       er-diagram.svg    – ER-діаграма (слайд 3)
        kf1.png … kf8.png – графік до кожного ключового питання
        python.png        – графік до завдання на Python (слайд 14)
        dashboard.png     – скриншот дашборду (тільки для PDF-копії)
@@ -100,7 +100,7 @@ p,li,td,th{font-size:clamp(.95rem,1.45vw,1.15rem);line-height:1.45}
 .card.grey{border-left-color:var(--grey)}
 
 /* ---- ключова цифра ---- */
-.big{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:700;line-height:1;color:var(--accent-dark)}
+.big{font-size:clamp(2.2rem,5.2vw,4rem);font-weight:700;line-height:1;color:var(--accent-dark)}
 .big-cap{color:var(--muted);margin-top:.3em}
 .vs{display:flex;gap:clamp(16px,3vw,40px);align-items:flex-end;flex-wrap:wrap}
 .vs .old{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;color:var(--grey)}
@@ -125,8 +125,10 @@ td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
 /* ---- SQL ---- */
 pre.code{background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);
   font-size:clamp(.72rem,1.05vw,.9rem);line-height:1.5;padding:14px 16px;margin:0;
-  overflow-x:auto;white-space:pre;border-radius:4px;max-height:27vh}
+  overflow-x:auto;white-space:pre;border-radius:4px;max-height:22vh}
 pre.code.full{max-height:62vh}
+.sheets{font-size:clamp(.72rem,1vw,.85rem);color:var(--muted);margin-top:4px}
+.sheets::before{content:"✓ ";color:var(--accent-dark);font-weight:700}
 .result{font-family:var(--mono);font-size:clamp(.72rem,1vw,.85rem);background:var(--accent-soft);color:var(--ink);padding:8px 12px;border-left:4px solid var(--accent);margin-top:6px}
 .code-label{font-size:.85rem;color:var(--muted);margin:10px 0 4px;font-family:var(--mono)}
 
@@ -134,6 +136,10 @@ pre.code.full{max-height:62vh}
 .tableau-box{flex:1;min-height:320px;position:relative;overflow:hidden;background:var(--panel)}
 .tableau-scale{position:absolute;top:0;left:0;transform-origin:top left}
 .print-only{display:none}
+.pic{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(20,20,20,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94vh;background:#fff}
 
 /* ---- навігація ---- */
 .nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;
@@ -226,8 +232,8 @@ pre.code.full{max-height:62vh}
   <h2>54,938 saubere Bestellungen nach der Bereinigung</h2>
   <div class="grid g2">
     <div>
-      <!-- ER-діаграма: покладіть файл er-diagram.png у ту саму папку, що й index.html -->
-      <img src="er-diagram.png" alt="ER-Diagramm" class="pic tall">
+      <!-- ER-діаграма: покладіть файл er-diagram.svg у ту саму папку, що й index.html -->
+      <img src="er-diagram.svg" alt="ER-Diagramm" class="pic tall">
     </div>
     <div>
       <h3>Datenqualität: Problem → Lösung</h3>
@@ -256,7 +262,7 @@ pre.code.full{max-height:62vh}
   <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Vorgehen</span></div>
   <h2>4 Werkzeuge – jede Antwort in mehreren geprüft</h2>
   <div class="grid g4">
-    <div class="card"><h3>Google Sheets</h3><p>Bereinigung, berechnete Spalten, Pivot-Tabellen, change_log</p></div>
+    <div class="card"><h3>Google Sheets</h3><p>Bereinigung, change_log, Pivot-Tabellen für KF 1 und 6</p></div>
     <div class="card"><h3>SQL (BigQuery)</h3><p>Laden, Qualitätschecks, Antworten auf KF 1–7</p></div>
     <div class="card"><h3>Tableau Public</h3><p>3 Dashboards + Story, Filter und Parameter</p></div>
     <div class="card"><h3>Python (Colab)</h3><p>Statistische Tests (KF 3, 4, 6, 7) und Prognosemodell (KF 8)</p></div>
@@ -290,6 +296,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span>
 <span style="color: #F8F8F2">)</span></pre>
       <div class="result">Ergebnis: 2024 → 20,187 Bestellungen, GMV 12,121,478 UAH · 2025 → 32,507 Bestellungen, GMV 19,493,195 UAH</div>
+      <div class="sheets">Beantwortet in: Google Sheets · SQL · Tableau</div>
     </div>
     <div><img src="kf1.png" alt="Grafik zu Schlüsselfrage 1" class="pic"></div>
   </div>
@@ -315,6 +322,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods</span>
 <span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, city</span></pre>
       <div class="result">Ergebnis 2025: Kyiv 1,712,378.46 UAH = 41.48% der Serviceeinnahmen</div>
+      <div class="sheets">Beantwortet in: SQL · Tableau</div>
     </div>
     <div>
       <!-- 2 картинки: kf2.png (Top N Restaurants) і kf2b.png (Küchen nach Serviceeinnahmen) -->
@@ -346,6 +354,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'6+ km'</span>
 <span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> distance_group</span></pre>
       <div class="result">Ergebnis: snow 48.16% · clear 24.99% · bike 41.39% · scooter 18.75%</div>
+      <div class="sheets">Beantwortet in: SQL · Tableau · Python</div>
     </div>
     <div>
       <!-- 3 картинки: kf3.png (Heatmap Stunde × Wochentag), kf3b.png (Schnee × Fahrzeug), kf3c.png (Lieferzeit nach Entfernung) -->
@@ -376,6 +385,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late over 20 min'</span>
 <span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> lateness_group</span></pre>
       <div class="result">Ergebnis: on time 4.51 · late over 20 min 2.56</div>
+      <div class="sheets">Beantwortet in: SQL · Tableau · Python</div>
     </div>
     <div>
       <!-- 2 картинки: kf4.png (Bewertung nach Verspätungsgruppe) і kf4b.png (Stornoquote nach Wetter, Python) -->
@@ -406,6 +416,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> cac </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
 <span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.channel </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> m.acquisition_channel</span></pre>
       <div class="result">Ergebnis: referral 1,590.34 / CAC 100.00 → 15.90 · tiktok 348.49 / CAC 413.77 → −65.28 UAH</div>
+      <div class="sheets">Beantwortet in: SQL · Tableau</div>
     </div>
     <div><img src="kf5.png" alt="Serviceeinnahmen pro Kunde und CAC nach Kanal" class="pic"></div>
   </div>
@@ -431,6 +442,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
 <span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> promo</span></pre>
       <div class="result">Ergebnis: FRIDAY15 623.74 · no_promo 586.23 UAH · WELCOME20 41.27 vs. 140.28 UAH pro Bestellung</div>
+      <div class="sheets">Beantwortet in: Google Sheets · SQL · Python</div>
     </div>
     <div><img src="kf6.png" alt="Grafik zu Schlüsselfrage 6" class="pic"></div>
   </div>
@@ -456,6 +468,7 @@ pre.code.full{max-height:62vh}
 <span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> sessions</span>
 <span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> device, test_group</span></pre>
       <div class="result">Ergebnis: control 11.20% · treatment 12.42% (χ² p = 0.0008)</div>
+      <div class="sheets">Beantwortet in: SQL · Python</div>
     </div>
     <div><img src="kf7.png" alt="Grafik zu Schlüsselfrage 7" class="pic"></div>
   </div>
@@ -480,6 +493,7 @@ pre.code.full{max-height:62vh}
     <span style="color: #F8F8F2">(num_pipe,</span> <span style="color: #F8F8F2">num_features),</span> <span style="color: #F8F8F2">(cat_pipe,</span> <span style="color: #F8F8F2">cat_features))</span>
 <span style="color: #F8F8F2">tscv</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">TimeSeriesSplit(n_splits</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">)</span></pre>
       <div class="result">Ergebnis: XGBoost MAE 4.17 Min. · promised_time_min 8.53 Min.</div>
+      <div class="sheets">Beantwortet in: Python</div>
     </div>
     <div><img src="kf8.png" alt="Grafik zu Schlüsselfrage 8" class="pic"></div>
   </div>
@@ -729,6 +743,8 @@ pre.code.full{max-height:62vh}
 
 </div><!-- /deck -->
 
+<!-- НЕ ЗМІНЮВАТИ: збільшення картинки по кліку -->
+<div class="lightbox" id="lightbox"><img alt="Vergrößerte Grafik"></div>
 <!-- НЕ ЗМІНЮВАТИ: панель навігації -->
 <div class="progress" id="progress"></div>
 <nav class="nav" aria-label="Navigation">
@@ -824,10 +840,19 @@ pre.code.full{max-height:62vh}
     img.parentNode.replaceChild(box, img);
   }
   Array.prototype.forEach.call(document.querySelectorAll('img'), function(img){
-    if(img.closest('.tableauPlaceholder')) return;
+    if(img.closest('.tableauPlaceholder') || img.closest('.lightbox')) return;
     if(img.complete && img.naturalWidth === 0){ markMissing(img); }
     else { img.addEventListener('error', function(){ markMissing(img); }); }
   });
+
+  /* клік по картинці → на весь екран; ще клік або Esc → назад */
+  var lb = document.getElementById('lightbox');
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.classList && t.classList.contains('pic') && t.tagName === 'IMG'){ lb.querySelector('img').src = t.src; lb.classList.add('open'); }
+    else if(lb.classList.contains('open')){ lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('open'); }, true);
 
   /* старт: слайд з адреси (#5) або перший */
   var start = parseInt((location.hash || '').replace('#', ''), 10);

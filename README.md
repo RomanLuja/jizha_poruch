@@ -8,7 +8,7 @@ jizha_poruch («ЇжаПоруч», fiktiv): Essenslieferdienst in 5 Städten de
 
 ## Daten
 
-Zeitraum 2024–2025, Beträge in UAH. 9 Tabellen (Zeilen roh → bereinigt): `orders` 55,078 → 54,938, `customers` 7,025 → 7,000, `restaurants` 186, `couriers` 375, `cities` 5, `weather_daily` 3,798, `marketing_spend` 480, `ab_test_sessions` 32,000, `new_orders` 300. → [Datenwörterbuch](docs/data_dictionary.md) · [ER-Diagramm](docs/er_diagram.png)
+Zeitraum 2024–2025, Beträge in UAH. 9 Tabellen (Zeilen roh → bereinigt): `orders` 55,078 → 54,938, `customers` 7,025 → 7,000, `restaurants` 186, `couriers` 375, `cities` 5, `weather_daily` 3,798, `marketing_spend` 480, `ab_test_sessions` 32,000, `new_orders` 300. → [Datenwörterbuch](docs/data_dictionary.md) · [ER-Diagramm](docs/er_diagram.svg)
 
 | Problem | Zeilen | Lösung |
 |---|---|---|
@@ -20,7 +20,7 @@ Zeitraum 2024–2025, Beträge in UAH. 9 Tabellen (Zeilen roh → bereinigt): `o
 
 ## Schlüsselfragen und Antworten
 
-Umsatz nur `delivered`. Quelle: [sql/03_key_questions.sql](sql/03_key_questions.sql), KF 8: [notebooks/02_model.ipynb](notebooks/02_model.ipynb).
+Umsatz nur `delivered`. Quelle: [sql/03_key_questions.sql](sql/03_key_questions.sql); KF 1 und 6 auch in Google Sheets (Pivot-Tabellen); KF 8: [notebooks/02_model.ipynb](notebooks/02_model.ipynb).
 
 1. **Wachstum und Saisonalität?** Bestellungen +61.0%, GMV +60.8% (19,493,195 UAH in 2025), Ø-Bon ca. 600 UAH; Spitze im Dezember.
 2. **Wer bringt das meiste Geld?** Kyiv 41.48% der Serviceeinnahmen 2025; es führen Pizza und Big Patty (Kyiv).

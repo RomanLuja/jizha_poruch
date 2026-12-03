@@ -8,7 +8,7 @@ jizha_poruch («ЇжаПоруч», fictional): food delivery service in 5 Ukrai
 
 ## Data
 
-Period 2024–2025, amounts in UAH. 9 tables (rows raw → clean): `orders` 55,078 → 54,938, `customers` 7,025 → 7,000, `restaurants` 186, `couriers` 375, `cities` 5, `weather_daily` 3,798, `marketing_spend` 480, `ab_test_sessions` 32,000, `new_orders` 300. → [Data dictionary (German)](docs/data_dictionary.md) · [ER diagram](docs/er_diagram.png)
+Period 2024–2025, amounts in UAH. 9 tables (rows raw → clean): `orders` 55,078 → 54,938, `customers` 7,025 → 7,000, `restaurants` 186, `couriers` 375, `cities` 5, `weather_daily` 3,798, `marketing_spend` 480, `ab_test_sessions` 32,000, `new_orders` 300. → [Data dictionary (German)](docs/data_dictionary.md) · [ER diagram](docs/er_diagram.svg)
 
 | Problem | Rows | Solution |
 |---|---|---|
@@ -20,7 +20,7 @@ Period 2024–2025, amounts in UAH. 9 tables (rows raw → clean): `orders` 55,0
 
 ## Key questions and answers
 
-Revenue only `delivered`. Source: [sql/03_key_questions.sql](sql/03_key_questions.sql), KQ 8: [notebooks/02_model.ipynb](notebooks/02_model.ipynb).
+Revenue only `delivered`. Source: [sql/03_key_questions.sql](sql/03_key_questions.sql); KQ 1 and 6 also in Google Sheets (pivot tables); KQ 8: [notebooks/02_model.ipynb](notebooks/02_model.ipynb).
 
 1. **Growth and seasonality?** Orders +61.0%, GMV +60.8% (19,493,195 UAH in 2025), average order value about 600 UAH; peak in December.
 2. **Who brings the most money?** Kyiv 41.48% of 2025 service revenue; pizza and Big Patty (Kyiv) lead.

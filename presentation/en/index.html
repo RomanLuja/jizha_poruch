@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  ІНСТРУКЦІЯ ДЛЯ ЗАПОВНЕННЯ (прочитайте один раз)
+=====================================================================
+  1. ЧИМ ВІДКРИТИ ДЛЯ РЕДАГУВАННЯ:
+     Правою кнопкою по файлу index.html → «Відкрити за допомогою» →
+     Блокнот (Notepad) або VS Code. НЕ відкривайте у Word.
+
+  2. ЩО ЗАПОВНЮВАТИ:
+     Усі місця для ваших даних стоять у дужках ⟦ ⟧, наприклад:
+         ⟦Ключова цифра, напр. +61%⟧
+     Замініть ВСЕ разом із дужками ⟦ ⟧ на свій текст (німецькою):
+         +61%
+     Інший текст і код не чіпайте.
+
+  3. ЯК ШУКАТИ:
+     Натисніть Ctrl+F і введіть символ ⟦ (скопіюйте його звідси).
+     Блокнот покаже наступне незаповнене місце. Повторюйте, доки
+     пошук не перестане нічого знаходити — тоді все заповнено.
+
+  4. КАРТИНКИ (кладіть у ту саму папку, що й index.html):
+       logo.png          – логотип (титульний і фінальний слайд)
+       er-diagram.svg    – ER-діаграма (слайд 3)
+       kf1.png … kf8.png – графік до кожного ключового питання
+       python.png        – графік до завдання на Python (слайд 14)
+       dashboard.png     – скриншот дашборду (тільки для PDF-копії)
+       qr-github.png     – QR-код на GitHub
+       qr-dashboard.png  – QR-код на дашборд
+       extra1.png, extra2.png – додаткові графіки (резервний слайд A3)
+     Назви мають збігатися ТОЧНО (маленькі літери, .png).
+     Якщо файлу немає, на слайді з'явиться сіра рамка з його назвою.
+
+  5. ЯК ЗБЕРЕГТИ Й ПОДИВИТИСЯ:
+     Ctrl+S у Блокноті → подвійний клік по index.html → відкриється
+     в браузері. Після кожної зміни: Ctrl+S, потім F5 у браузері.
+     Гортати: кнопки «Zurück / Weiter» або стрілки ← → на клавіатурі.
+
+  6. PDF: у браузері Ctrl+P → «Зберегти як PDF» → Альбомна орієнтація
+     → у «Додаткових налаштуваннях» увімкніть «Фонова графіка».
+     Кожен слайд буде на окремій сторінці.
+=====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jizha_poruch – Presentation</title>
+
+<!-- НЕ ЗМІНЮВАТИ: шрифти Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- НЕ ЗМІНЮВАТИ: оформлення (CSS). Кольори взято з дашборду (помаранчевий + сірий). -->
+<style>
+:root{
+  --accent:#F28E2B;        /* помаранчевий, як у дашборді */
+  --accent-dark:#B85F0E;   /* темніший помаранчевий для дрібного тексту */
+  --accent-soft:#FDEBD9;
+  --grey:#BAB0AC;          /* сірий (2024 у дашборді) */
+  --ink:#1F2328;
+  --muted:#4A5059;
+  --rule:#E3E0DC;
+  --panel:#F7F5F2;
+  --bg:#FFFFFF;
+  --code-bg:#1E1F22;
+  --code-ink:#E6E6E6;
+  --sans:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{overflow:hidden}
+
+/* ---- слайди ---- */
+.deck{position:relative;width:100%;height:calc(100% - 56px)}
+.slide{position:absolute;inset:0;padding:clamp(18px,3.2vw,48px) clamp(16px,5vw,72px) 24px;
+  overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .25s ease;display:flex;flex-direction:column}
+#slide-tableau{padding-top:14px}
+.slide.active{visibility:visible;opacity:1;z-index:1}
+.slide-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:.85rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:clamp(10px,2vh,22px)}
+.brand{font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0}
+.brand span{color:var(--accent)}
+.kicker{color:var(--accent-dark);font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.15;margin:0 0 .5em;max-width:46ch}
+h3{font-size:clamp(1rem,1.6vw,1.2rem);margin:0 0 .4em}
+p,li,td,th{font-size:clamp(.95rem,1.45vw,1.15rem);line-height:1.45}
+.muted{color:var(--muted)}
+.accent-bar{width:72px;height:6px;background:var(--accent);margin:0 0 18px}
+
+/* ---- сітки ---- */
+.grid{display:grid;gap:clamp(12px,2vw,28px);flex:1;min-height:0;align-content:start}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.q-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.card{background:var(--panel);border-left:5px solid var(--accent);padding:clamp(12px,1.6vw,22px)}
+.card.grey{border-left-color:var(--grey)}
+
+/* ---- ключова цифра ---- */
+.big{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:700;line-height:1;color:var(--accent-dark)}
+.big-cap{color:var(--muted);margin-top:.3em}
+.vs{display:flex;gap:clamp(16px,3vw,40px);align-items:flex-end;flex-wrap:wrap}
+.vs .old{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;color:var(--grey)}
+
+/* ---- картинки ---- */
+.pic{width:100%;max-height:60vh;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.pic.tall{max-height:62vh}
+.pic.half{max-height:33vh}
+.pic.third{max-height:27vh}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.missing{display:flex;align-items:center;justify-content:center;text-align:center;min-height:180px;
+  border:2px dashed var(--grey);color:var(--muted);background:var(--panel);padding:16px;font-size:.95rem}
+.logo{height:clamp(48px,8vh,84px);width:auto;object-fit:contain}
+.qr{width:clamp(110px,14vw,170px);height:auto;border:1px solid var(--rule)}
+
+/* ---- таблиці ---- */
+table{border-collapse:collapse;width:100%}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---- SQL ---- */
+pre.code{background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);
+  font-size:clamp(.72rem,1.05vw,.9rem);line-height:1.5;padding:14px 16px;margin:0;
+  overflow-x:auto;white-space:pre;border-radius:4px;max-height:16vh}
+pre.code.full{max-height:62vh}
+.sheets{font-size:clamp(.72rem,1vw,.85rem);color:var(--muted);margin-top:4px}
+.sheets::before{content:"✓ ";color:var(--accent-dark);font-weight:700}
+p:has(> .kf){color:var(--ink);font-weight:600;margin-top:0}
+.kf{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:.8em;padding:1px 8px;border-radius:3px;margin-right:8px;white-space:nowrap}
+ol li{margin-bottom:4px}
+.recs td,.recs th{font-size:clamp(.76rem,1.05vw,.95rem);padding:5px 8px}
+.recs td:first-child{width:26%}
+.recs td:nth-child(3){width:20%}
+.recs tr.top td{border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+.recs tr.top .gain{background:var(--accent);color:#fff}
+.recs .gain{background:var(--accent-soft);font-weight:600}
+.firm{font-weight:700;color:var(--ink);border-left:4px solid var(--accent);padding:2px 0 2px 10px;margin:4px 0 6px;font-size:clamp(.85rem,1.2vw,1rem)}
+.result{font-family:var(--mono);font-size:clamp(.72rem,1vw,.85rem);background:var(--accent-soft);color:var(--ink);padding:8px 12px;border-left:4px solid var(--accent);margin-top:6px}
+.code-label{font-size:.85rem;color:var(--muted);margin:10px 0 4px;font-family:var(--mono)}
+
+/* ---- Tableau ---- */
+.tableau-box{flex:1;min-height:420px;position:relative;overflow:hidden;background:var(--panel)}
+.tableau-scale{position:absolute;top:0;left:0;transform-origin:top left}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:3px}
+.btn:hover{background:var(--accent-dark)}
+.tableau-box .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+.tableau-scale{z-index:1}
+.pic.dash{max-height:72vh}
+.lang{font-size:.85rem;color:var(--muted);margin-left:14px}
+.lang a{color:var(--accent-dark);font-weight:700;text-decoration:none}
+.print-only{display:none}
+:root{--pos:#2E7D32;--neg:#C62828;--link:#1A5FB4}
+.pos{color:var(--pos)!important}.neg{color:var(--neg)!important}
+.big.pos,.big.neg{color:inherit}
+a.lnk,.slide p a{color:var(--link);text-decoration:underline}
+h2.q{max-width:none;font-size:clamp(1.2rem,2.3vw,1.8rem);font-weight:700;margin:0 0 .5em}
+h2.q .kf{font-size:.7em;vertical-align:.15em}
+.q-grid{grid-template-columns:minmax(0,3.7fr) minmax(0,8.3fr);grid-template-rows:minmax(0,1fr);align-content:stretch}
+.q-grid>div:last-child{display:flex;flex-direction:column;gap:10px;min-height:0}
+.q-grid .pic,.q-grid .pic.half,.q-grid .pic.third{flex:1 1 0;min-height:0;height:100%;max-height:none;width:100%;margin:0!important}
+.q-grid .pair{flex:1 1 0;min-height:0;margin:0}
+.q-grid .pair .pic{height:100%}
+.concl{background:var(--accent-soft);border-left:6px solid var(--accent);padding:8px 16px;margin-top:10px;flex:none}
+.concl p{margin:2px 0;font-weight:700;font-size:clamp(.88rem,1.25vw,1.05rem);line-height:1.35}
+.concl p.todo{font-weight:600}
+.pic.dash{max-height:66vh}
+.recs td,.recs th{padding:3px 8px;line-height:1.25;font-size:clamp(.7rem,.95vw,.9rem)}
+.recs-slide h2{margin-bottom:.25em}
+.recs-slide .vs .big{font-size:clamp(1.4rem,2.6vw,2.2rem)!important}
+.recs-slide .vs{margin-bottom:8px!important}
+.title-slide{background:linear-gradient(90deg,var(--accent) 0 14px,#fff 14px)}
+.title-wrap{margin:auto 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);align-items:center}
+.title-wrap h1{font-size:clamp(2.2rem,5.2vw,4rem)}
+.title-name{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:700;margin:1.2em 0 .2em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6em}
+.chip{border:1px solid var(--rule);background:var(--panel);padding:4px 12px;border-radius:3px;font-size:clamp(.85rem,1.2vw,1rem);color:var(--muted)}
+.chip b{color:var(--ink)}
+.deco{display:flex;align-items:flex-end;gap:clamp(6px,1vw,12px);height:clamp(160px,34vh,300px);border-bottom:3px solid var(--ink);padding:0 8px}
+.deco i{flex:1;background:var(--grey);display:block}
+.deco i.o{background:var(--accent)}
+@media (max-width:820px){.title-wrap{grid-template-columns:1fr}.deco{height:120px}}
+@media (max-width:820px){.q-grid{grid-template-rows:auto}.q-grid .pic,.q-grid .pic.half,.q-grid .pic.third,.q-grid .pair{flex:none;height:auto}}
+@media print{.concl{break-inside:avoid}.q-grid{grid-template-rows:auto}.q-grid .pic,.q-grid .pair{flex:none;height:auto}.q-grid .pic{max-height:120mm}.q-grid .pic.half{max-height:60mm}.q-grid .pic.third{max-height:52mm}.q-grid .pair .pic{max-height:52mm}}
+.pic{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(20,20,20,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94vh;background:#fff}
+
+/* ---- навігація ---- */
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:0 clamp(10px,3vw,32px);border-top:1px solid var(--rule);background:#fff;z-index:5}
+.nav button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;padding:8px 18px;cursor:pointer;border-radius:3px}
+.nav button:hover{background:var(--accent-dark)}
+.nav button:disabled{background:var(--grey);cursor:default}
+.counter{font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px;text-align:center}
+.progress{position:fixed;left:0;bottom:56px;height:3px;background:var(--accent);transition:width .25s;z-index:5}
+
+/* ---- телефон ---- */
+@media (max-width:820px){
+  .g2,.g3,.g4,.q-grid{grid-template-columns:1fr}
+  .pic,.pic.tall,.pic.half,.pic.third{max-height:none}
+  .pair{grid-template-columns:1fr}
+  pre.code,pre.code.full{max-height:none}
+  .tableau-box{min-height:260px}
+}
+
+/* ---- друк у PDF: по слайду на сторінку ---- */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{height:auto;overflow:visible}
+  .nav,.progress,.tableau-box{display:none!important}
+  .print-only{display:block}
+  .deck{height:auto}
+  .slide{position:relative;inset:auto;visibility:visible;opacity:1;overflow:visible;
+    page-break-after:always;break-after:page;min-height:auto;padding:0}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .pic,.pic.tall{max-height:110mm}
+  .pic.half{max-height:60mm}
+  .pic.third{max-height:55mm}
+  pre.code,pre.code.full{max-height:none;white-space:pre-wrap;word-break:break-all}
+  pre.code.full{font-size:7pt;line-height:1.3;padding:8px 10px;column-count:2;column-gap:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@media (max-width:1100px){.recs td,.recs th{font-size:.66rem;padding:2px 6px}.recs-slide .vs .big{font-size:1.3rem!important}.recs-slide p.muted{font-size:.68rem!important}}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- =====================================================
+     СЛАЙД 1 – ТИТУЛЬНИЙ
+     ===================================================== -->
+<section class="slide title-slide">
+  <div class="slide-head"><img src="logo.png" alt="Logo" class="logo" data-optional="1"><span class="kicker">Final Project Data Analytics</span></div>
+  <div class="title-wrap">
+    <div>
+      <div class="accent-bar"></div>
+      <h1>Food Delivery Service Analytics</h1>
+      <p style="font-size:clamp(1.2rem,2.4vw,1.8rem);margin:0"><b style="color:var(--accent);font-size:1.35em">jizha_poruch</b> · data 2024–2025 · 5 cities in Ukraine</p>
+      <p class="title-name">Roman Luja</p>
+      <div class="chips"><span class="chip"><b>Data Analytics and Engineering</b></span><span class="chip">Deutsche Tech Akademie</span><span class="chip">03.12.2026</span></div>
+    </div>
+    <div class="deco" aria-hidden="true"><i style="height:30%"></i><i class="o" style="height:62%"></i><i style="height:34%"></i><i class="o" style="height:58%"></i><i style="height:36%"></i><i class="o" style="height:66%"></i><i style="height:38%"></i><i class="o" style="height:60%"></i><i style="height:40%"></i><i class="o" style="height:64%"></i><i style="height:44%"></i><i class="o" style="height:72%"></i><i style="height:52%"></i><i class="o" style="height:82%"></i><i style="height:60%"></i><i class="o" style="height:90%"></i><i style="height:70%"></i><i class="o" style="height:100%"></i></div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 2 – ЗАВДАННЯ: ДАТАСЕТ І КЛЮЧОВІ ПИТАННЯ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Task</span></div>
+  <h2>8 management questions – 9 tables, 2 years of data</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Dataset</h3>
+      <p>jizha_poruch («ЇжаПоруч», fictional): food delivery service in 5 Ukrainian cities (Kyiv, Lviv, Odesa, Kharkiv, Dnipro), data 2024–2025, 9 tables.</p>
+      <p class="muted">Decision makers: CEO, operations, marketing, product team</p>
+    </div>
+    <div>
+      <h3>Key questions</h3>
+      <ol style="margin:0;padding-left:0;list-style:none">
+        <li><span class="kf">KQ 1</span>How did orders, turnover (GMV) and average order value develop in 2024–2025? Is there seasonality?</li>
+        <li><span class="kf">KQ 2</span>Which cities, restaurants and cuisines brought the service the most revenue in 2024–2025?</li>
+        <li><span class="kf">KQ 3</span>What affects delivery time and the late share: weather, hour, vehicle, distance?</li>
+        <li><span class="kf">KQ 4</span>How are delays and weather related to customer ratings and cancellations?</li>
+        <li><span class="kf">KQ 5</span>Which acquisition channels bring the most valuable customers, and what does a new customer cost (CAC)?</li>
+        <li><span class="kf">KQ 6</span>Do promo codes work: do they raise order value and repeat orders?</li>
+        <li><span class="kf">KQ 7</span>Should the new checkout be rolled out to all users (A/B test)?</li>
+        <li><span class="kf">KQ 8</span>Can delivery time be predicted more accurately in advance?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 3 – ДАНІ: ТАБЛИЦІ, ЗВ'ЯЗКИ, ЯКІСТЬ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Data</span></div>
+  <h2>54,938 clean orders after cleaning</h2>
+  <div class="grid g2">
+    <div>
+      <!-- ER-діаграма: покладіть файл er-diagram.svg у ту саму папку, що й index.html -->
+      <img src="er-diagram.svg" alt="ER diagram" class="pic tall">
+    </div>
+    <div>
+      <h3>Data quality: problem → solution</h3>
+      <!-- ПОЧАТОК БЛОКУ: таблиця якості даних (рядок <tr>…</tr> можна скопіювати, щоб додати ще один) -->
+      <table>
+        <thead><tr><th>Problem</th><th class="num">Rows</th><th>Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Duplicates (orders / customers)</td><td class="num">140 / 25</td><td>removed (ROW_NUMBER)</td></tr>
+          <tr><td>inconsistent payment_method</td><td class="num">600</td><td>unified to 4 values</td></tr>
+          <tr><td>inconsistent customers.city</td><td class="num">210</td><td>unified to 5 cities</td></tr>
+          <tr><td>missing gender</td><td class="num">560</td><td>„unknown“</td></tr>
+          <tr><td>Impossible values (age / distance / delivery time)</td><td class="num">6 / 20 / 19</td><td>set to NULL</td></tr>
+          <tr><td>Outliers (IQR)</td><td class="num">3,064</td><td>flagged (is_outlier), not deleted</td></tr>
+        </tbody>
+      </table>
+      <!-- КІНЕЦЬ БЛОКУ: таблиця якості даних -->
+      <p class="muted">orders: 55,078 → 54,938 · customers: 7,025 → 7,000</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 4 – ПІДХІД: ІНСТРУМЕНТИ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Approach</span></div>
+  <h2>4 tools – every answer checked in several of them</h2>
+  <div class="grid g4">
+    <div class="card"><h3>Google Sheets</h3><p>Cleaning, change_log, pivot tables for key questions 1 and 6</p></div>
+    <div class="card"><h3>SQL (BigQuery)</h3><p>Loading, quality checks, answers to key questions 1–7</p></div>
+    <div class="card"><h3>Tableau Public</h3><p>3 dashboards + story, filters and parameters</p></div>
+    <div class="card"><h3>Python (Colab)</h3><p>Statistical tests (key questions 3, 4, 6, 7) and forecast model (key question 8)</p></div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙДИ 5–12 – ВІДПОВІДІ НА КЛЮЧОВІ ПИТАННЯ (по одному на слайд)
+     Усі 8 слайдів однакові. Заповнюйте по черзі.
+     Важливо для SQL: знаки < і > пишіть як &lt; і &gt;
+     (напр. WHERE delivery_time_min &gt; promised_time_min).
+     ===================================================== -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 1» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 1</span></div>
+  <h2 class="q"><span class="kf">KQ 1</span>How did orders, turnover (GMV) and average order value develop in 2024–2025? Is there seasonality?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big pos">+61.0%</div>
+      <p class="big-cap">more delivered orders in 2025 than in 2024 (32,507 vs. 20,187). Turnover (GMV) grew by 60.8%, the average order value stayed at about 600 UAH.</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #F8F8F2">monthly </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    DATE_TRUNC(order_date, </span><span style="color: #66D9EF">MONTH</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    COUNTIF(status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> total_uah </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gmv_uah,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span>
+<span style="color: #F8F8F2">)</span></pre>
+      <div class="result">Result: 2024 → 20,187 orders, turnover (GMV) 12,121,478 UAH · 2025 → 32,507 orders, turnover (GMV) 19,493,195 UAH</div>
+      <div class="sheets">Answered in: Google Sheets · SQL · Tableau</div>
+    </div>
+    <div><img src="kf1.png" alt="Chart for key question 1" class="pic"></div>
+  </div>
+  <div class="concl">
+    <p>Both years show the same seasonality: a dip in summer (June–July), the highest turnover in December. 2025 is above 2024 in every month.</p>
+    <p class="todo">For the company: growth continues – plan couriers and restaurants for the December peak in advance.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 1» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 2» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 2</span></div>
+  <h2 class="q"><span class="kf">KQ 2</span>Which cities, restaurants and cuisines brought the service the most revenue in 2024–2025?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big">44.9%</div>
+      <p class="big-cap">of service revenue in 2024–2025 comes from two cuisines: pizza (1,504,099 UAH) and sushi (1,503,428 UAH).</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  period, </span><span style="color: #E6DB74">'3 restaurant'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> dimension,</span>
+<span style="color: #F8F8F2">  CONCAT(restaurant_name, </span><span style="color: #E6DB74">' ('</span><span style="color: #F8F8F2">, cuisine, </span><span style="color: #E6DB74">', '</span><span style="color: #F8F8F2">, city, </span><span style="color: #E6DB74">')'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">RANK</span><span style="color: #F8F8F2">() </span><span style="color: #66D9EF">OVER</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">PARTITION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> period</span>
+<span style="color: #F8F8F2">               </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">DESC</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rnk</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods   </span><span style="color: #75715E">-- period = '2024-2025'; same for city and cuisine</span>
+<span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> period, restaurant_id, restaurant_name, cuisine, city</span></pre>
+      <div class="result">Result 2024–2025 (service revenue): Big Patty 162,863 UAH · Royal Roll 139,135 UAH · pizza 1,504,099 UAH · sushi 1,503,428 UAH</div>
+      <div class="sheets">Answered in: SQL · Tableau</div>
+    </div>
+    <div>
+      <!-- 2 картинки: kf2.png (Top N Restaurants) і kf2b.png (Küchen nach Serviceeinnahmen) -->
+      <img src="kf2.png" alt="Top restaurants by service revenue" class="pic half">
+      <img src="kf2b.png" alt="Cuisines by service revenue" class="pic half">
+    </div>
+  </div>
+  <div class="concl">
+    <p>City: Kyiv has the highest turnover (12.75 million UAH in 2024–2025). Restaurants: Big Patty (162,863 UAH) and Royal Roll (139,135 UAH) lead, both in Kyiv. Cuisines: pizza and sushi almost level, together 44.9% of service revenue.</p>
+    <p class="todo">For the company: 1) keep the leaders – Kyiv, top restaurants, pizza and sushi; 2) develop other cities, restaurants and cuisines so as not to depend on a few leaders (diversification).</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 2» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 3» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 3</span></div>
+  <h2 class="q"><span class="kf">KQ 3</span>What affects delivery time and the late share: weather, hour, vehicle, distance?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big neg">48.16%</div>
+      <p class="big-cap">of deliveries in snow are late (2024–2025) – almost twice as often as in clear weather (24.99%).</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> delivery_time_min </span><span style="color: #66D9EF">IS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span>
+<span style="color: #F8F8F2">     </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> delivery_time_min </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> promised_time_min </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span>
+<span style="color: #F8F8F2">     </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span>
+<span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> is_late,</span>
+<span style="color: #66D9EF">CASE</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'0-2 km'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2-4 km'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'4-6 km'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'6+ km'</span>
+<span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> distance_group</span></pre>
+      <div class="result">Result: snow 48.16% · clear 24.99% · bike 41.39% · scooter 18.75%</div>
+      <div class="sheets">Answered in: SQL · Tableau · Python</div>
+    </div>
+    <div>
+      <!-- 3 картинки: kf3.png (Heatmap Stunde × Wochentag), kf3b.png (Schnee × Fahrzeug), kf3c.png (Lieferzeit nach Entfernung) -->
+      <img src="kf3.png" alt="Late share by hour and weekday" class="pic third">
+      <div class="pair">
+        <img src="kf3b.png" alt="Delivery time in snow by vehicle" class="pic third">
+        <img src="kf3c.png" alt="Delivery time by distance" class="pic third">
+      </div>
+    </div>
+  </div>
+  <div class="concl">
+    <p>At peak hours (12–13 and 18–20) about 38% of deliveries are late, otherwise about 20%. Bike: 41.39% late, scooter: 18.75%. The longer the distance, the longer the delivery: on average 30.96 min up to 2 km and 53.84 min over 6 km.</p>
+    <p class="todo">For the company: more couriers at peak hours; in snow, scooter or car instead of bike.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 3» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 4» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 4</span></div>
+  <h2 class="q"><span class="kf">KQ 4</span>How are delays and weather related to customer ratings and cancellations?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big neg">2.56</div>
+      <p class="big-cap">average rating when an order is more than 20 minutes late; delivered on time: 4.51 (2024–2025).</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">CASE</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> delivery_time_min </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> promised_time_min </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'on time'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> delivery_time_min </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> promised_time_min </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late up to 10 min'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> delivery_time_min </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> promised_time_min </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late 10-20 min'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late over 20 min'</span>
+<span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> lateness_group</span></pre>
+      <div class="result">Result: on time 4.51 · late over 20 min 2.56</div>
+      <div class="sheets">Answered in: SQL · Tableau · Python</div>
+    </div>
+    <div>
+      <!-- 2 картинки: kf4.png (Bewertung nach Verspätungsgruppe) і kf4b.png (Stornoquote nach Wetter, Python) -->
+      <img src="kf4.png" alt="Customer rating by delay group" class="pic half">
+      <img src="kf4b.png" alt="Cancel share by weather" class="pic half">
+    </div>
+  </div>
+  <div class="concl">
+    <p>The longer the delay, the lower the rating: on time 4.51 → up to 10 min 3.45 → 10–20 min 3.07 → over 20 min 2.56. In snow 6.49% of orders are cancelled, in cloudy weather 3.54%.</p>
+    <p class="todo">For the company: above all avoid delays of more than 20 minutes; expect more cancellations in snow.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 4» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 5» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 5</span></div>
+  <h2 class="q"><span class="kf">KQ 5</span>Which acquisition channels bring the most valuable customers, and what does a new customer cost (CAC)?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big pos">15.9×</div>
+      <p class="big-cap">That is how much higher the service revenue from a Referral customer (1,590.34 UAH) is than the cost of acquiring them (CAC 100.00 UAH), 2024–2025.</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  m.acquisition_channel </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> channel,</span>
+<span style="color: #F8F8F2">  m.revenue_per_customer,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah,</span>
+<span style="color: #F8F8F2">  ROUND(m.revenue_per_customer </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_minus_cac,</span>
+<span style="color: #F8F8F2">  ROUND(SAFE_DIVIDE(m.revenue_per_customer, </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_to_cac</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> channel_metrics </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> m</span>
+<span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> cac </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.channel </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> m.acquisition_channel</span></pre>
+      <div class="result">Result: referral 1,590.34 / CAC 100.00 → 15.90 · tiktok 348.49 / CAC 413.77 → −65.28 UAH</div>
+      <div class="sheets">Answered in: SQL · Tableau</div>
+    </div>
+    <div><img src="kf5.png" alt="Service revenue per customer and CAC by channel" class="pic"></div>
+  </div>
+  <div class="concl">
+    <p>Referral is the most profitable channel. TikTok loses money: a new customer costs 413.77 UAH but brings only 348.49 UAH, i.e. <span class="neg">−65.28 UAH</span> per customer.</p>
+    <p class="todo">For the company: shift part of the marketing budget from TikTok to Referral.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 5» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 6» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 6</span></div>
+  <h2 class="q"><span class="kf">KQ 6</span>Do promo codes work: do they raise order value and repeat orders?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big pos">71.17%</div>
+      <p class="big-cap">of customers with WELCOME20 order again (2,474 of 3,476), 2024–2025.</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(promo_code, </span><span style="color: #E6DB74">'no_promo'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> promo,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(subtotal_uah), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_subtotal_uah,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_per_order_uah</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean</span>
+<span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> promo</span></pre>
+      <div class="result">Result: FRIDAY15 623.74 · no_promo 586.23 UAH · WELCOME20 41.27 vs. 140.28 UAH per order</div>
+      <div class="sheets">Answered in: Google Sheets · SQL · Python</div>
+    </div>
+    <div><img src="kf6.png" alt="Chart for key question 6" class="pic"></div>
+  </div>
+  <div class="concl">
+    <p>With a promo code the basket value is higher (FRIDAY15: 623.74 UAH vs. 586.23 UAH without a code), but service revenue per order is lower: WELCOME20 brings <span class="neg">41.27 UAH</span> instead of 140.28 UAH.</p>
+    <p class="todo">For the company: give discounts in a targeted way, not to everyone, and check the effect with an A/B test.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 6» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 7» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 7</span></div>
+  <h2 class="q"><span class="kf">KQ 7</span>Should the new checkout be rolled out to all users (A/B test)?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big pos">+1.22 pp</div>
+      <p class="big-cap">percentage points more conversion (share of visits with an order) with the new checkout: 11.20% → 12.42%; the difference is statistically significant (p = 0.0008).</p>
+      <div class="code-label">SQL · sql/03_key_questions.sql</div>
+      <pre class="code"><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  device,</span>
+<span style="color: #F8F8F2">  test_group,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> sessions,</span>
+<span style="color: #F8F8F2">  COUNTIF(converted </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> conversions,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> converted </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> conversion_rate</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> sessions</span>
+<span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> device, test_group</span></pre>
+      <div class="result">Result: control 11.20% · treatment 12.42% (χ² p = 0.0008)</div>
+      <div class="sheets">Answered in: SQL · Python</div>
+    </div>
+    <div><img src="kf7.png" alt="Chart for key question 7" class="pic"></div>
+  </div>
+  <div class="concl">
+    <p>The new checkout works better than the old one, and the average order value does not change (p = 0.40).</p>
+    <p class="todo">For the company: roll out the new checkout to everyone – service revenue forecast <span class="pos">≈ +49,522 UAH per month</span> (≈ +594,265 UAH per year).</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 7» -->
+
+<!-- ПОЧАТОК БЛОКУ: слайд «Ключове питання 8» -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Key question 8</span></div>
+  <h2 class="q"><span class="kf">KQ 8</span>Can delivery time be predicted more accurately in advance?</h2>
+  <div class="grid q-grid">
+    <div>
+      <div class="big pos">4.17 min</div>
+      <p class="big-cap">mean error (MAE) of the XGBoost model instead of 8.53 min for the current promise promised_time_min (test: October–December 2025).</p>
+      <div class="code-label">Python · notebooks/02_model.ipynb</div>
+      <pre class="code"><span style="color: #F8F8F2">num_pipe</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">make_pipeline(SimpleImputer(strategy</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">"median"</span><span style="color: #F8F8F2">),</span> <span style="color: #F8F8F2">StandardScaler())</span>
+<span style="color: #F8F8F2">cat_pipe</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">make_pipeline(</span>
+    <span style="color: #F8F8F2">SimpleImputer(strategy</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">"constant"</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">fill_value</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">"unknown"</span><span style="color: #F8F8F2">),</span>
+    <span style="color: #F8F8F2">OneHotEncoder(handle_unknown</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">"ignore"</span><span style="color: #F8F8F2">))</span>
+<span style="color: #F8F8F2">preprocess</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">make_column_transformer(</span>
+    <span style="color: #F8F8F2">(num_pipe,</span> <span style="color: #F8F8F2">num_features),</span> <span style="color: #F8F8F2">(cat_pipe,</span> <span style="color: #F8F8F2">cat_features))</span>
+<span style="color: #F8F8F2">tscv</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">TimeSeriesSplit(n_splits</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">)</span></pre>
+      <div class="result">Result: XGBoost MAE 4.17 min · promised_time_min 8.53 min</div>
+      <div class="sheets">Answered in: Python</div>
+    </div>
+    <div><img src="kf8.png" alt="Chart for key question 8" class="pic"></div>
+  </div>
+  <div class="concl">
+    <p>The model predicts delivery time twice as accurately (−51%): the customer sees a realistic time instead of an overly optimistic promise.</p>
+    <p class="todo">For the company: show customers the delivery time from the model – less disappointment from delays.</p>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ: слайд «Ключове питання 8» -->
+
+<!-- =====================================================
+     СЛАЙД 13 – ДАШБОРД TABLEAU
+     ===================================================== -->
+<section class="slide" id="slide-tableau">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Dashboard</span></div>
+  <h2 style="margin-bottom:.3em">All answers interactive: 3 dashboards + story</h2>
+  <p style="margin:0 0 8px"><a class="btn" href="https://public.tableau.com/app/profile/roman.luja/viz/jizha_poruch/jizha_poruchErgebnisse20242025" target="_blank" rel="noopener">Open dashboard full screen ↗</a></p>
+  <div class="tableau-box" id="tableau-box">
+    <div class="tableau-scale" id="tableau-scale">
+<!-- ===================== НЕ ЗМІНЮВАТИ (код Tableau) =====================
+     Щоб замінити дашборд: видаліть усе між мітками ПОЧАТОК і КІНЕЦЬ
+     і вставте новий код із Tableau Public → Share → Copy Embed Code.
+     ПОЧАТОК БЛОКУ: код Tableau -->
+<div class='tableauPlaceholder' id='viz1796039904945' style='position: relative'><noscript><a href='#'><img alt='jizha_poruch: Ergebnisse 2024–2025 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;ji&#47;jizha_poruch&#47;jizha_poruchErgebnisse20242025&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='jizha_poruch&#47;jizha_poruchErgebnisse20242025' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;ji&#47;jizha_poruch&#47;jizha_poruchErgebnisse20242025&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796039904945');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1400px';vizElement.style.height='1091px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- КІНЕЦЬ БЛОКУ: код Tableau
+     ===================== /НЕ ЗМІНЮВАТИ ===================== -->
+    </div>
+  </div>
+  <!-- Тільки для PDF: живий дашборд не друкується, тому у PDF буде скриншот dashboard.png -->
+  <div class="print-only"><img src="dashboard-1.png" alt="Dashboard (screenshot)" class="pic tall">
+    <p class="muted">Live: <a class="lnk" href="https://public.tableau.com/app/profile/roman.luja/viz/jizha_poruch/jizha_poruchErgebnisse20242025" target="_blank" rel="noopener">public.tableau.com/app/profile/roman.luja</a></p></div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 14 – ЗАВДАННЯ НА PYTHON
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Python</span></div>
+  <h2>Tests confirm the SQL findings, the model halves the delivery time forecast error</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>EDA and statistical tests (01_eda_tests)</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>A/B test: the new checkout gives 1.22 percentage points more conversion, the difference is significant (χ², p = 0.0008); average order value does not differ (p = 0.40).</li>
+        <li>Customer rating: on time 4.51, late 3.35 – the difference is significant (p &lt; 0.0001).</li>
+        <li>The cancel share depends on the weather (χ² = 82.28, p &lt; 0.0001): in snow 6.49%, in cloudy weather 3.54%.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Delivery time forecast model (02_model)</h3>
+      <p style="margin:0 0 .5em">Trained on earlier months, tested on October–December 2025 (time-based split). Compared: current promise promised_time_min, linear models and XGBoost.</p>
+      <div class="vs">
+        <div><div class="big pos">4.17 min</div><div class="big-cap">mean error (MAE) XGBoost, R² 0.79</div></div>
+        <div><div class="old">8.53 min</div><div class="big-cap">current promise, R² 0.17</div></div>
+      </div>
+      <p class="muted" style="margin:.6em 0 0">Linear models: 4.58 min. Forecast for 300 new orders – predictions.csv.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 15 – РЕКОМЕНДАЦІЇ ДЛЯ БІЗНЕСУ (5)
+     ===================================================== -->
+<section class="slide recs-slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Recommendations</span></div>
+  <h2>6 measures by priority – largest effect first</h2>
+  <div class="vs" style="margin-bottom:14px">
+        <div><div class="big pos" style="font-size:clamp(1.8rem,3.6vw,2.8rem)">+594,265 UAH</div><div class="big-cap">service revenue forecast per year after rolling out the new checkout*</div></div>
+        <div><div class="big pos" style="font-size:clamp(1.8rem,3.6vw,2.8rem)">19 times more</div><div class="big-cap">service revenue per advertising hryvnia with Referral than with TikTok*</div></div>
+      </div>
+      <table class="recs">
+        <thead><tr><th>Priority / measure</th><th>Additional revenue</th><th>Direct costs</th><th>Contribution margin**</th></tr></thead>
+        <tbody>
+          <tr class="top"><td><span class="kf">Priority 1</span><br><b>Roll out the new checkout to everyone</b></td><td>+390 orders per month (A/B test, p = 0.0008)</td><td>Implementation – not in the data</td><td class="gain"><b>+49,522 UAH per month<br>≈ +594,265 UAH per year</b><br>(service revenue forecast)</td></tr>
+          <tr><td><span class="kf">2</span><b>Shift budget from TikTok to Referral</b></td><td>Per 1,000 UAH budget: 15,903 UAH (Referral) instead of 842 UAH (TikTok)</td><td>1,000 UAH advertising budget</td><td class="gain">If 1,000 UAH of advertising is moved from TikTok to Referral, the service earns <b class="pos">+14,903 UAH</b>. The same 1,000 UAH in TikTok bring a loss of <b class="neg">−158 UAH</b>, because a customer from there costs more than they bring.</td></tr>
+          <tr><td><span class="kf">3</span><b>Use promo codes in a targeted way</b></td><td>WELCOME20 brings 41.27 instead of 140.28 UAH per order</td><td>356,173 UAH discounts (2024–2025)</td><td class="gain">Give promo codes in a targeted way: then the service can gain <b class="pos">up to ≈ +172,000 UAH per year</b>, if these customers also order without a discount.</td></tr>
+          <tr><td><span class="kf">4</span><b>More couriers at peak hours, scooter instead of bike in snow</b></td><td>Up to 22.6 percentage points fewer delays; in snow the scooter is about 10 minutes faster than the bike</td><td>Additional couriers and vehicles (scooters, cars) – not in the data</td><td class="gain">Better ratings (4.51 instead of as low as 2.56). Cannot be valued in money: no data on the costs.</td></tr>
+          <tr><td><span class="kf">5</span><b>Show delivery time from the model</b></td><td>Promise 4.36 minutes more accurate (error 4.17 instead of 8.53 minutes)</td><td>Development cost (building the model into the app) – not in the data</td><td class="gain">Fewer disappointed customers. Cannot be valued in money: no data on the costs.</td></tr>
+          <tr><td><span class="kf">6</span><b>Diversification: develop other cities, restaurants and cuisines</b></td><td>Today Kyiv, Big Patty and Royal Roll lead; pizza and sushi bring 44.9% of service revenue (2024–2025)</td><td>Supporting the leaders, developing and marketing other cities, restaurants and cuisines – not in the data</td><td class="gain">Less dependence on a few leaders. Cannot be valued in money: no data on the costs.</td></tr>
+        </tbody>
+      </table>
+  <p class="muted" style="font-size:.78rem;margin-top:6px">* Forecast: checkout – 390 additional orders per month × 126.98 UAH service revenue per order (2025); Referral and TikTok (2024–2025) – Referral 1,590.34 UAH per customer at CAC 100 UAH, TikTok 348.49 UAH at CAC 413.77 UAH, assuming Referral works equally well with more budget; promo codes (2024–2025) – (140.28 − 41.27) UAH × 3,476 orders ÷ 2 years.<br>** Contribution margin = additional service revenue minus direct costs of the measure, before salaries and other fixed costs – not profit.</p>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 16 – ОБМЕЖЕННЯ І НАСТУПНІ КРОКИ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span>Limitations &amp; next steps</span></div>
+  <h2>Correlation is not causation – next step: experiments</h2>
+  <div class="grid g2">
+    <div class="card grey">
+      <h3>Limitations</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>Fictional data, only 2 years</li>
+        <li>Relationships (promo codes, loyalty program) are correlations</li>
+        <li>163 orders without weather data; A/B effect for Android/Web not significant</li>
+        <li>Delivered orders without a delivery time (NULL) are not included in the late share</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Next steps</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>Test the forecast model in production</li>
+        <li>A/B test for promo codes</li>
+        <li>Courier planning by hour and weather</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     СЛАЙД 17 – ДЯКУЮ, ПОСИЛАННЯ, QR-КОДИ
+     QR-коди зробіть у будь-якому безкоштовному генераторі QR-кодів
+     і збережіть як qr-github.png та qr-dashboard.png у цій папці.
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><img src="logo.png" alt="Logo" class="logo" data-optional="1"><span>Thank you</span></div>
+  <div style="margin:auto 0">
+    <div class="accent-bar"></div>
+    <h1>Thank you!</h1>
+    <p class="muted" style="margin-bottom:1.5em">Roman Luja · <a class="lnk" href="https://github.com/RomanLuja" target="_blank" rel="noopener">github.com/RomanLuja</a></p>
+    <div class="grid g2" style="flex:none">
+      <div><h3>GitHub</h3><a href="https://github.com/RomanLuja/jizha_poruch" target="_blank" rel="noopener"><img src="qr-github.png" alt="QR-Code GitHub" class="qr"></a><p><a class="lnk" href="https://github.com/RomanLuja/jizha_poruch" target="_blank" rel="noopener">github.com/RomanLuja/jizha_poruch</a></p></div>
+      <div><h3>Dashboard</h3><a href="https://public.tableau.com/app/profile/roman.luja/viz/jizha_poruch/jizha_poruchErgebnisse20242025" target="_blank" rel="noopener"><img src="qr-dashboard.png" alt="QR-Code Dashboard" class="qr"></a><p><a class="lnk" href="https://public.tableau.com/app/profile/roman.luja/viz/jizha_poruch/jizha_poruchErgebnisse20242025" target="_blank" rel="noopener">public.tableau.com/app/profile/roman.luja</a></p></div>
+    </div>
+    <p class="muted" style="margin-top:1em">Colab-Notebooks: <a class="lnk" target="_blank" rel="noopener" href="https://colab.research.google.com/drive/1Wovxi_TuqveIoQd6qqcT8TiOfMeVY4z5?usp=sharing">01_eda_tests</a> · <a class="lnk" target="_blank" rel="noopener" href="https://colab.research.google.com/drive/1l6E2FKWKyiLeLo3p6-IEsCzwuhjSrRYB?usp=sharing">02_model</a></p>
+  </div>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A1 – ОЧИЩЕННЯ (СПІЛЬНІ CTE)
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A1</span></div>
+  <h2>Cleaning: shared CTEs for all queries</h2>
+  <p class="muted">dedup → orders_fixed → orders_clean (54,938 orders); identical in every query</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> dedup </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    ROW_NUMBER() OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> order_id </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> order_datetime) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rn</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> jizha_poruch_db.orders</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">orders_fixed </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">EXCEPT</span><span style="color: #F8F8F2"> (distance_km, delivery_time_min),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">IF</span><span style="color: #F8F8F2">(distance_km </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> distance_km </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">50</span><span style="color: #F8F8F2">, distance_km, </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> distance_km,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">IF</span><span style="color: #F8F8F2">(delivery_time_min </span><span style="color: #66D9EF">BETWEEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">300</span><span style="color: #F8F8F2">, delivery_time_min, </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivery_time_min</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> dedup</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    d.</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    r.city,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #A6E22E">DATE</span><span style="color: #F8F8F2">(d.order_datetime) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> order_date,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(d.payment_method)) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> payment_clean,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ABS</span><span style="color: #F8F8F2">(d.discount_uah) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> discount_clean,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> d.status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> d.subtotal_uah </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> r.commission_rate </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> d.delivery_fee_uah </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ABS</span><span style="color: #F8F8F2">(d.discount_uah)</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> platform_revenue,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> d.delivery_time_min </span><span style="color: #66D9EF">IS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> d.delivery_time_min </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> d.promised_time_min </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> is_late</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_fixed </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> d</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> jizha_poruch_db.restaurants </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> r</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> r.restaurant_id </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> d.restaurant_id</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> d.rn </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span>
+<span style="color: #F8F8F2">)</span></pre>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A2 – ПОВНИЙ SQL KF 1
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A2</span></div>
+  <h2>Full SQL query – KQ 1</h2>
+  <p class="muted"><span class="kf">KQ 1</span>How did orders, turnover (GMV) and average order value develop in 2024–2025? Is there seasonality?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">monthly </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    DATE_TRUNC(order_date, </span><span style="color: #66D9EF">MONTH</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    COUNTIF(status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> total_uah </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gmv_uah,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">    COUNTIF(status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'cancelled'</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> cancel_share</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  FORMAT_DATE(</span><span style="color: #E6DB74">'%Y-%m'</span><span style="color: #F8F8F2">, </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">  delivered_orders,</span>
+<span style="color: #F8F8F2">  ROUND(gmv_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gmv_uah,</span>
+<span style="color: #F8F8F2">  ROUND(gmv_uah </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> delivered_orders, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_check_uah,</span>
+<span style="color: #F8F8F2">  ROUND(service_revenue_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">  ROUND(cancel_share, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> cancel_share,</span>
+<span style="color: #F8F8F2">  ROUND(SAFE_DIVIDE(gmv_uah </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> LAG(gmv_uah, </span><span style="color: #AE81FF">12</span><span style="color: #F8F8F2">) OVER (</span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">                    LAG(gmv_uah, </span><span style="color: #AE81FF">12</span><span style="color: #F8F8F2">) OVER (</span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">)) </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gmv_yoy_pct</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> monthly</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2">;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf1.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A3 – ПОВНИЙ SQL KF 2
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A3</span></div>
+  <h2>Full SQL query – KQ 2</h2>
+  <p class="muted"><span class="kf">KQ 2</span>Which cities, restaurants and cuisines brought the service the most revenue in 2024–2025?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">base </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CAST</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">EXTRACT</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">YEAR</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> o.order_date) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> STRING) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    o.city,</span>
+<span style="color: #F8F8F2">    r.cuisine,</span>
+<span style="color: #F8F8F2">    o.restaurant_id,</span>
+<span style="color: #F8F8F2">    r.restaurant_name,</span>
+<span style="color: #F8F8F2">    o.total_uah,</span>
+<span style="color: #F8F8F2">    o.platform_revenue</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> o</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> jizha_poruch_db.restaurants </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> r</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> r.restaurant_id </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.restaurant_id</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> o.status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">base_periods </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2024-2025'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, city, cuisine, restaurant_id, restaurant_name, total_uah, platform_revenue</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">total </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_total</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">by_city </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'1 city'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> dimension,</span>
+<span style="color: #F8F8F2">    city </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(total_uah) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_check_uah,</span>
+<span style="color: #F8F8F2">    RANK() OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">DESC</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rnk</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, city</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">by_cuisine </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'2 cuisine'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> dimension,</span>
+<span style="color: #F8F8F2">    cuisine </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(total_uah) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_check_uah,</span>
+<span style="color: #F8F8F2">    RANK() OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">DESC</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rnk</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, cuisine</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">by_restaurant </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'3 restaurant'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> dimension,</span>
+<span style="color: #F8F8F2">    CONCAT(restaurant_name, </span><span style="color: #E6DB74">' ('</span><span style="color: #F8F8F2">, cuisine, </span><span style="color: #E6DB74">', '</span><span style="color: #F8F8F2">, city, </span><span style="color: #E6DB74">')'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(total_uah) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_check_uah,</span>
+<span style="color: #F8F8F2">    RANK() OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #66D9EF">DESC</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rnk</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base_periods</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, restaurant_id, restaurant_name, cuisine, city</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">all_parts </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> by_city</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> by_cuisine</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> by_restaurant</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  a.dimension,</span>
+<span style="color: #F8F8F2">  a.</span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">  a.rnk,</span>
+<span style="color: #F8F8F2">  a.segment,</span>
+<span style="color: #F8F8F2">  a.delivered_orders,</span>
+<span style="color: #F8F8F2">  ROUND(a.service_revenue_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">  ROUND(a.service_revenue_uah </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> t.revenue_total, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_share,</span>
+<span style="color: #F8F8F2">  ROUND(a.avg_check_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_check_uah</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> all_parts </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> a</span>
+<span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> total </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> t</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t.</span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> a.</span><span style="color: #66D9EF">period</span>
+<span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> a.rnk </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> a.dimension, a.</span><span style="color: #66D9EF">period</span><span style="color: #F8F8F2">, a.rnk;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf2.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A4 – ПОВНИЙ SQL KF 3
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A4</span></div>
+  <h2>Full SQL query – KQ 3</h2>
+  <p class="muted"><span class="kf">KQ 3</span>What affects delivery time and the late share: weather, hour, vehicle, distance?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">base </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    o.delivery_time_min,</span>
+<span style="color: #F8F8F2">    o.is_late,</span>
+<span style="color: #F8F8F2">    o.distance_km,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.distance_km </span><span style="color: #66D9EF">IS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'no distance'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'0-2 km'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2-4 km'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.distance_km </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'4-6 km'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'6+ km'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> distance_group,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(w.condition, </span><span style="color: #E6DB74">'no weather data'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> weather_condition,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">EXTRACT</span><span style="color: #F8F8F2">(HOUR </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> o.order_datetime) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> order_hour,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.vehicle_type, </span><span style="color: #E6DB74">'no vehicle type'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> vehicle_type</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> o</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">LEFT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> jizha_poruch_db.weather_daily </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> w</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> w.city </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.city</span>
+<span style="color: #F8F8F2">   </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> w.</span><span style="color: #A6E22E">date</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.order_date</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">LEFT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> jizha_poruch_db.couriers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.courier_id </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.courier_id</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> o.status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">all_factors </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'1 distance'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> factor, distance_group </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment, </span><span style="color: #66D9EF">MIN</span><span style="color: #F8F8F2">(distance_km) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> sort_key,</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders, </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(delivery_time_min) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_time, </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(is_late) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> late_share</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> distance_group</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2 weather'</span><span style="color: #F8F8F2">, weather_condition, </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(delivery_time_min), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(is_late)</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> weather_condition</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'3 hour'</span><span style="color: #F8F8F2">, </span><span style="color: #66D9EF">CAST</span><span style="color: #F8F8F2">(order_hour </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> STRING), order_hour,</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(delivery_time_min), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(is_late)</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> order_hour</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'4 vehicle'</span><span style="color: #F8F8F2">, vehicle_type, </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">         </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(delivery_time_min), </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(is_late)</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> vehicle_type</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  factor,</span>
+<span style="color: #F8F8F2">  segment,</span>
+<span style="color: #F8F8F2">  delivered_orders,</span>
+<span style="color: #F8F8F2">  ROUND(avg_time, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_delivery_time_min,</span>
+<span style="color: #F8F8F2">  ROUND(late_share, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> late_share</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> all_factors</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> factor, sort_key NULLS </span><span style="color: #66D9EF">LAST</span><span style="color: #F8F8F2">, avg_time;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf3.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A5 – ПОВНИЙ SQL KF 4
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A5</span></div>
+  <h2>Full SQL query – KQ 4</h2>
+  <p class="muted"><span class="kf">KQ 4</span>How are delays and weather related to customer ratings and cancellations?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">base </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    o.</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(w.condition, </span><span style="color: #E6DB74">'no weather data'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> weather_condition,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.delivery_time_min </span><span style="color: #66D9EF">IS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'no delivery time'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.delivery_time_min </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> o.promised_time_min </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'on time'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.delivery_time_min </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> o.promised_time_min </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late up to 10 min'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.delivery_time_min </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> o.promised_time_min </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late 10-20 min'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late over 20 min'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> lateness_group</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> o</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">LEFT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> jizha_poruch_db.weather_daily </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> w</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> w.city </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.city</span>
+<span style="color: #F8F8F2">   </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> w.</span><span style="color: #A6E22E">date</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> o.order_date</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">all_blocks </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #959077">-- 1: Bewertung pünktlich / verspätet (2.11 (1))</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'1 rating: on time vs late'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> block,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> is_late </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'on time'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> is_late </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'late'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'no delivery time'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> segment,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">MIN</span><span style="color: #F8F8F2">(is_late), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> sort_key,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(customer_rating) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rated_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(customer_rating) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_rating,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CAST</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> INT64) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> cancelled_orders,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CAST</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> FLOAT64) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">share</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> segment</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #959077">-- 2: Bewertung nach Größe der Verspätung (2.11 (2))</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'2 rating by lateness'</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    lateness_group,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">MIN</span><span style="color: #F8F8F2">(delivery_time_min </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> promised_time_min), </span><span style="color: #AE81FF">999</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(customer_rating),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(customer_rating),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> lateness_group</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #959077">-- 3: Stornoanteil nach Wetter (2.11 (3a)), share = Stornoanteil</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'3 cancel share by weather'</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    weather_condition,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #FF4689">-</span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'cancelled'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    COUNTIF(status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'cancelled'</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'cancelled'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">)</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> weather_condition</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #959077">-- 4: Stornierungsgründe (2.11 (3b)), share = Anteil an allen Stornierungen</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">'4 cancel reasons'</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(cancel_reason, </span><span style="color: #E6DB74">'no reason given'</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #FF4689">-</span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">)) OVER ()</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> base</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'cancelled'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(cancel_reason, </span><span style="color: #E6DB74">'no reason given'</span><span style="color: #F8F8F2">)</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  block,</span>
+<span style="color: #F8F8F2">  segment,</span>
+<span style="color: #F8F8F2">  orders,</span>
+<span style="color: #F8F8F2">  rated_orders,</span>
+<span style="color: #F8F8F2">  ROUND(avg_rating, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_rating,</span>
+<span style="color: #F8F8F2">  cancelled_orders,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">share</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">share</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> all_blocks</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> block, sort_key;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf4.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A6 – ПОВНИЙ SQL KF 5
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A6</span></div>
+  <h2>Full SQL query – KQ 5</h2>
+  <p class="muted"><span class="kf">KQ 5</span>Which acquisition channels bring the most valuable customers, and what does a new customer cost (CAC)?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">dedup_customers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    ROW_NUMBER() OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> customer_id </span><span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> signup_date) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> rn</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> jizha_poruch_db.customers</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">customers_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.city)) </span><span style="color: #66D9EF">IN</span><span style="color: #F8F8F2"> (</span><span style="color: #E6DB74">'kyiv'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'kiev'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'Kyiv'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.city)) </span><span style="color: #66D9EF">IN</span><span style="color: #F8F8F2"> (</span><span style="color: #E6DB74">'lviv'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'lvov'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'Lviv'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.city)) </span><span style="color: #66D9EF">IN</span><span style="color: #F8F8F2"> (</span><span style="color: #E6DB74">'odesa'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'odessa'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'Odesa'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.city)) </span><span style="color: #66D9EF">IN</span><span style="color: #F8F8F2"> (</span><span style="color: #E6DB74">'kharkiv'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'kharkov'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'Kharkiv'</span>
+<span style="color: #F8F8F2">      </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">LOWER</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">TRIM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.city)) </span><span style="color: #66D9EF">IN</span><span style="color: #F8F8F2"> (</span><span style="color: #E6DB74">'dnipro'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'dnepr'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'Dnipro'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> city_clean,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.age </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">16</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">OR</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.age </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">90</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.age </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> age_clean,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.gender, </span><span style="color: #E6DB74">'unknown'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gender_clean</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> dedup_customers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.rn </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">channel_metrics </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.acquisition_channel,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">DISTINCT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.customer_id) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> customers,</span>
+<span style="color: #F8F8F2">    ROUND(</span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(o.order_id) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">DISTINCT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.customer_id), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> orders_per_customer,</span>
+<span style="color: #F8F8F2">    ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> o.status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> o.total_uah </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">DISTINCT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.customer_id), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> gmv_per_customer,</span>
+<span style="color: #F8F8F2">    ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(o.platform_revenue) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">DISTINCT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.customer_id), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_per_customer</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> customers_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">LEFT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> o</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> o.customer_id </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.customer_id</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.acquisition_channel</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">channel_spend </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    channel,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(spend_uah) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> spend_uah</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> jizha_poruch_db.marketing_spend</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&gt;=</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">DATE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2024-01-01'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">month</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">DATE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2025-12-01'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> channel</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">channel_new_customers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    acquisition_channel </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> channel,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> new_customers</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> customers_clean</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> signup_date </span><span style="color: #FF4689">&gt;=</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">DATE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2024-01-01'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> signup_date </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">DATE</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'2025-12-31'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> acquisition_channel</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">cac </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(n.channel, s.channel) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> channel,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(s.spend_uah, </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> spend_uah,</span>
+<span style="color: #F8F8F2">    n.new_customers,</span>
+<span style="color: #F8F8F2">    ROUND(SAFE_DIVIDE(</span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(s.spend_uah, </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">), n.new_customers), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> cac_uah</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> channel_new_customers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> n</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FULL</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">OUTER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> channel_spend </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> s</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> s.channel </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> n.channel</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  m.acquisition_channel </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> channel,</span>
+<span style="color: #F8F8F2">  m.customers,</span>
+<span style="color: #F8F8F2">  m.orders_per_customer,</span>
+<span style="color: #F8F8F2">  m.gmv_per_customer,</span>
+<span style="color: #F8F8F2">  m.revenue_per_customer,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah,</span>
+<span style="color: #F8F8F2">  ROUND(m.revenue_per_customer </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_minus_cac,</span>
+<span style="color: #F8F8F2">  ROUND(SAFE_DIVIDE(m.revenue_per_customer, </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.cac_uah), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_to_cac</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> channel_metrics </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> m</span>
+<span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> cac </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">c</span><span style="color: #F8F8F2">.channel </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> m.acquisition_channel</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> revenue_minus_cac;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf5.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A7 – ПОВНИЙ SQL KF 6
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A7</span></div>
+  <h2>Full SQL query – KQ 6</h2>
+  <p class="muted"><span class="kf">KQ 6</span>Do promo codes work: do they raise order value and repeat orders?</p>
+  <pre class="code full"><span style="color: #959077">-- KF 6 (a)</span>
+<span style="color: #959077">-- /* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">COALESCE</span><span style="color: #F8F8F2">(promo_code, </span><span style="color: #E6DB74">'no_promo'</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> promo,</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> delivered_orders,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(subtotal_uah), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_subtotal_uah,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(discount_clean), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> discounts_uah,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> service_revenue_uah,</span>
+<span style="color: #F8F8F2">  ROUND(</span><span style="color: #66D9EF">SUM</span><span style="color: #F8F8F2">(platform_revenue) </span><span style="color: #FF4689">/</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">), </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> revenue_per_order_uah</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean</span>
+<span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> promo</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> delivered_orders </span><span style="color: #66D9EF">DESC</span><span style="color: #F8F8F2">;</span>
+
+<span style="color: #959077">-- KF 6 (b)</span>
+<span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #959077">/* dedup, orders_fixed, orders_clean – see Appendix A1 */</span>
+<span style="color: #F8F8F2">welcome20_first </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    customer_id,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">MIN</span><span style="color: #F8F8F2">(order_datetime) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> first_welcome20_datetime</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> orders_clean</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> promo_code </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'WELCOME20'</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> customer_id</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">repeat_customers </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">DISTINCT</span><span style="color: #F8F8F2"> w.customer_id</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> welcome20_first </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> w</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> orders_clean </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> o</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> o.customer_id </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> w.customer_id</span>
+<span style="color: #F8F8F2">   </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> o.status </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'delivered'</span>
+<span style="color: #F8F8F2">   </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> o.order_datetime </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> w.first_welcome20_datetime</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  (</span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> welcome20_first) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> welcome20_customers,</span>
+<span style="color: #F8F8F2">  (</span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> repeat_customers) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> with_later_order,</span>
+<span style="color: #F8F8F2">  ROUND(SAFE_DIVIDE((</span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> repeat_customers), (</span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> welcome20_first)), </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> share_with_later_order;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf6a/b.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A8 – ПОВНИЙ SQL KF 7
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A8</span></div>
+  <h2>Full SQL query – KQ 7</h2>
+  <p class="muted"><span class="kf">KQ 7</span>Should the new checkout be rolled out to all users (A/B test)?</p>
+  <pre class="code full"><span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> sessions </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'all'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> device, test_group, converted, order_value_uah, checkout_time_sec</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> jizha_poruch_db.ab_test_sessions</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> device_os </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> device, test_group, converted, order_value_uah, checkout_time_sec</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> jizha_poruch_db.ab_test_sessions</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">group_median </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">DISTINCT</span>
+<span style="color: #F8F8F2">    device,</span>
+<span style="color: #F8F8F2">    test_group,</span>
+<span style="color: #F8F8F2">    PERCENTILE_CONT(checkout_time_sec, </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">.</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">) OVER (PARTITION </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> device, test_group) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> median_checkout_sec</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> sessions</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> checkout_time_sec </span><span style="color: #66D9EF">IS</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NOT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">NULL</span>
+<span style="color: #F8F8F2">),</span>
+<span style="color: #F8F8F2">group_stats </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">    device,</span>
+<span style="color: #F8F8F2">    test_group,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">COUNT</span><span style="color: #F8F8F2">(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> sessions,</span>
+<span style="color: #F8F8F2">    COUNTIF(converted </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> conversions,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> converted </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> conversion_rate,</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">AVG</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> converted </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> order_value_uah </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_order_value_uah</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> sessions</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">GROUP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span><span style="color: #F8F8F2"> device, test_group</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span>
+<span style="color: #F8F8F2">  s.device,</span>
+<span style="color: #F8F8F2">  s.test_group,</span>
+<span style="color: #F8F8F2">  s.sessions,</span>
+<span style="color: #F8F8F2">  s.conversions,</span>
+<span style="color: #F8F8F2">  ROUND(s.conversion_rate, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> conversion_rate,</span>
+<span style="color: #F8F8F2">  ROUND(s.avg_order_value_uah, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> avg_order_value_uah,</span>
+<span style="color: #F8F8F2">  m.median_checkout_sec</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> group_stats </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> s</span>
+<span style="color: #66D9EF">JOIN</span><span style="color: #F8F8F2"> group_median </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> m</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> m.device </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> s.device</span>
+<span style="color: #F8F8F2"> </span><span style="color: #66D9EF">AND</span><span style="color: #F8F8F2"> m.test_group </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> s.test_group</span>
+<span style="color: #66D9EF">ORDER</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">BY</span>
+<span style="color: #F8F8F2">  </span><span style="color: #66D9EF">CASE</span><span style="color: #F8F8F2"> s.device </span><span style="color: #66D9EF">WHEN</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'all'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">THEN</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ELSE</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">  s.device,</span>
+<span style="color: #F8F8F2">  s.test_group;</span></pre>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">Source: sql/03_key_questions.sql · Result: sql/results/kf7.csv</p>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A9 – ОПИС ОЧИЩЕННЯ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A9</span></div>
+  <h2>Data cleaning in detail</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Google Sheets</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>Duplicates removed (orders 140, customers 25)</li>
+        <li>payment_method (600) and cities (210) unified</li>
+        <li>negative discount_uah fixed with ABS (6), impossible values cleared, outliers flagged (3,064)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>SQL</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>ROW_NUMBER() OVER (PARTITION BY order_id) → only rn = 1</li>
+        <li>LOWER/TRIM/CASE WHEN; age &lt; 16 or &gt; 90 → NULL; gender → unknown</li>
+        <li>Weather via LEFT JOIN (city + date), orders without weather are kept</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A10 – ДОДАТКОВІ ТАБЛИЦІ
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A10</span></div>
+  <h2>Additional metrics: channels and promo codes</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Service revenue per customer vs. CAC (UAH)</h3>
+      <table>
+        <thead><tr><th>Channel</th><th class="num">Revenue/customer</th><th class="num">CAC</th></tr></thead>
+        <tbody>
+          <tr><td>referral</td><td class="num">1,590</td><td class="num">100</td></tr>
+          <tr><td>organic</td><td class="num">1,179</td><td class="num">0</td></tr>
+          <tr><td>google_ads</td><td class="num">959</td><td class="num">403</td></tr>
+          <tr><td>instagram</td><td class="num">666</td><td class="num">366</td></tr>
+          <tr><td>tiktok</td><td class="num">348</td><td class="num">414</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Promo codes 2024–2025 (delivered)</h3>
+      <table>
+        <thead><tr><th>Code</th><th class="num">Orders</th><th class="num">Avg. basket value</th><th class="num">Discounts</th></tr></thead>
+        <tbody>
+          <tr><td>no code</td><td class="num">42,205</td><td class="num">586.23</td><td class="num">0</td></tr>
+          <tr><td>WELCOME20</td><td class="num">3,476</td><td class="num">597.15</td><td class="num">356,173</td></tr>
+          <tr><td>FREEDEL</td><td class="num">3,303</td><td class="num">593.23</td><td class="num">0*</td></tr>
+          <tr><td>FRIDAY15</td><td class="num">2,352</td><td class="num">623.74</td><td class="num">220,039</td></tr>
+          <tr><td>SUMMER10</td><td class="num">1,358</td><td class="num">614.93</td><td class="num">83,518</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">* FREEDEL: free delivery, not included in the discount sum</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+     ДОДАТОК A11 – ДАШБОРД 1 (файл dashboard-1.png)
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A11</span></div>
+  <h2>Dashboard 1: Business overview</h2>
+  <img src="dashboard-1.png" alt="Dashboard 1: Business overview" class="pic dash">
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A12 – ДАШБОРД 2 (файл dashboard-2.png)
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A12</span></div>
+  <h2>Dashboard 2: Delivery</h2>
+  <img src="dashboard-2.png" alt="Dashboard 2: Delivery" class="pic dash">
+</section>
+
+<!-- =====================================================
+     ДОДАТОК A13 – ДАШБОРД 3 (файл dashboard-3.png)
+     ===================================================== -->
+<section class="slide">
+  <div class="slide-head"><span class="brand">jizha<span>_</span>poruch</span><span class="kicker">Appendix A13</span></div>
+  <h2>Dashboard 3: Customers &amp; marketing</h2>
+  <img src="dashboard-3.png" alt="Dashboard 3: Customers &amp; marketing" class="pic dash">
+</section>
+
+</div><!-- /deck -->
+
+<!-- НЕ ЗМІНЮВАТИ: збільшення картинки по кліку -->
+<div class="lightbox" id="lightbox"><img alt="Enlarged chart"></div>
+<!-- НЕ ЗМІНЮВАТИ: панель навігації -->
+<div class="progress" id="progress"></div>
+<nav class="nav" aria-label="Navigation">
+  <button type="button" id="prev">← Back</button>
+  <span><span class="counter" id="counter">1 / 1</span><span class="lang"><a href="../de/index.html">DE</a> · <b>EN</b></span></span>
+  <button type="button" id="next">Next →</button>
+</nav>
+
+<!-- ===================== НЕ ЗМІНЮВАТИ (JavaScript) =====================
+     Перемикання слайдів, номер слайда, розмір дашборду, рамки для
+     відсутніх картинок. Тут нічого заповнювати не потрібно. -->
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var current = 0;
+
+  function fitTableau(){
+    var box = document.getElementById('tableau-box');
+    var scaleEl = document.getElementById('tableau-scale');
+    if(!box || !scaleEl) return;
+    var ph = scaleEl.querySelector('.tableauPlaceholder');
+    if(!ph) return;
+    var frame = ph.querySelector('iframe') || ph.querySelector('object');
+    /* Розмір дашборду з коду Tableau (1400 × 1091) */
+    var w = 1400, h = 1091;
+    if(frame){
+      var fw = parseInt(frame.style.width, 10), fh = parseInt(frame.style.height, 10);
+      if(fw > 0 && fh > 0){ w = fw; h = fh; }
+    }
+    var bw = box.clientWidth, bh = box.clientHeight;
+    if(bw === 0 || bh === 0) return;
+    var s = Math.min(bw / w, bh / h);
+    scaleEl.style.width = w + 'px';
+    scaleEl.style.height = h + 'px';
+    scaleEl.style.transform = 'scale(' + s + ')';
+    scaleEl.style.left = Math.max(0, (bw - w * s) / 2) + 'px';
+  }
+
+  function show(i){
+    if(i < 0) i = 0;
+    if(i > slides.length - 1) i = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    slides[current].scrollTop = 0;
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    try{ history.replaceState(null, '', '#' + (current + 1)); }catch(e){}
+    /* дашборд отримує розмір, коли його слайд стає видимим */
+    if(slides[current].id === 'slide-tableau'){
+      fitTableau();
+      setTimeout(fitTableau, 300);
+      setTimeout(fitTableau, 1500);
+    }
+  }
+
+  prev.addEventListener('click', function(){ show(current - 1); });
+  next.addEventListener('click', function(){ show(current + 1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); show(current + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(current - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+  });
+
+  /* свайп на телефоні */
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 60){ show(current + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  }, {passive:true});
+
+  window.addEventListener('resize', function(){
+    if(slides[current].id === 'slide-tableau') fitTableau();
+  });
+
+  /* відсутня картинка → сіра рамка з назвою файлу; відсутній логотип просто ховається */
+  function markMissing(img){
+    if(img.getAttribute('data-optional')){ img.style.display = 'none'; return; }
+    var name = img.getAttribute('src');
+    var box = document.createElement('div');
+    box.className = 'missing';
+    box.textContent = 'Bild fehlt: ' + name + ' – Datei in denselben Ordner wie index.html legen';
+    img.parentNode.replaceChild(box, img);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('img'), function(img){
+    if(img.closest('.tableauPlaceholder') || img.closest('.lightbox')) return;
+    if(img.complete && img.naturalWidth === 0){ markMissing(img); }
+    else { img.addEventListener('error', function(){ markMissing(img); }); }
+  });
+
+  /* клік по картинці → на весь екран; ще клік або Esc → назад */
+  var lb = document.getElementById('lightbox');
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.classList && t.classList.contains('pic') && t.tagName === 'IMG'){ lb.querySelector('img').src = t.src; lb.classList.add('open'); }
+    else if(lb.classList.contains('open')){ lb.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('open'); }, true);
+
+  /* перемикач мови: той самий слайд */
+  Array.prototype.forEach.call(document.querySelectorAll('.lang a'), function(a){
+    a.addEventListener('click', function(){ a.href = a.getAttribute('href').split('#')[0] + '#' + (current + 1); });
+  });
+
+  /* старт: слайд з адреси (#5) або перший */
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  slides[0].classList.add('active');
+  show(start > 0 ? start - 1 : 0);
+})();
+</script>
+<!-- ===================== /НЕ ЗМІНЮВАТИ ===================== -->
+</body>
+</html>

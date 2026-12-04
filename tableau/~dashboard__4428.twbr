@@ -23,7 +23,7 @@
     <WorksheetBackgroundTransparency />
     <ZoneBackgroundTransparency />
   </document-format-change-manifest>
-  <repository-location id='jizha_poruch' path='/workbooks' revision='1.2' />
+  <repository-location id='jizha_poruch' path='/workbooks' revision='1.3' />
   <preferences>
     <preference name='ui.encoding.shelf.height' value='24' />
     <preference name='ui.shelf.height' value='26' />
@@ -3133,7 +3133,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>1729 Kunden bestellten nur einmal, aber 1564 Kunden bestellten mehr als 10-mal</run>
+            <run bold='true' fontsize='12'>1,729 Kunden bestellten nur einmal, aber 1,564 Kunden bestellten mehr als 10-mal</run>
             <run>Æ&#10;</run>
             <run fontsize='9'>Kunden nach Anzahl der Bestellungen 2024–2025</run>
           </formatted-text>
@@ -3345,13 +3345,9 @@
             <column datatype='integer' name='[total_uah]' role='measure' type='quantitative' />
             <column-instance column='[order_date]' derivation='Year' name='[yr:order_date:ok]' pivot='key' type='ordinal' />
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[Action (city)]'>
-            <groupfilter function='level-members' level='[city]' user:ui-action-filter='[Action1_F1021C1DF89440B79405459F0B2F99EC]' user:ui-enumeration='all' user:ui-marker='enumerate' />
-          </filter>
           <slices>
             <column>[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[mn:order_date:ok]</column>
             <column>[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[none:city:nk]</column>
-            <column>[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[Action (city)]</column>
           </slices>
           <aggregation value='true' />
         </view>
@@ -4670,7 +4666,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>WELCOME20: meiste Bestellungen (3476) und Rabatte (356173 UAH), FRIDAY15: höchster Ø Warenwert (623.74 UAH)</run>
+            <run bold='true' fontsize='12'>WELCOME20: meiste Bestellungen (3,476) und Rabatte (356,173 UAH), FRIDAY15: höchster Ø Warenwert (623.74 UAH)</run>
             <run>Æ&#10;</run>
             <run fontsize='8'>Bestellungen, Ø Warenwert und Rabattsumme nach Promocode 2024–2025 (geliefert, UAH)</run>
             <run>Æ&#10;</run>
@@ -5249,8 +5245,8 @@
           </layout-options>
           <size maxheight='1900' minheight='1900' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='47' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98156' id='46' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
+            <zone h='100000' id='53' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98156' id='52' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
                 <zone h='5185' id='7' type-v2='title' w='87115' x='586' y='922'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
@@ -5501,8 +5497,8 @@
         <devicelayout auto-generated='true' name='Phone'>
           <size maxheight='1500' minheight='1500' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='33' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98156' id='32' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
+            <zone h='100000' id='39' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98156' id='38' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
                 <zone h='5761' id='9' type-v2='title' w='87115' x='586' y='922'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
@@ -5715,8 +5711,8 @@
         <devicelayout auto-generated='true' name='Phone'>
           <size maxheight='1500' minheight='1500' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='35' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98156' id='34' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
+            <zone h='100000' id='41' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98156' id='40' param='vert' type-v2='layout-flow' w='98828' x='586' y='922'>
                 <zone h='5761' id='7' type-v2='title' w='87115' x='586' y='922'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
@@ -6025,6 +6021,7 @@
         </edge>
         <edge name='right'>
           <strip size='160'>
+            <card mode='dropdown' param='[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[mn:order_date:ok]' type='filter' />
             <card mode='slider' param='[Parameters].[Parameter 0304292871766024]' type='parameter' />
             <card pane-specification-id='0' param='[federated.1fl4bz51vq6ztf1cvaeht0ddmhkd].[usr:Calculation_0304292888211467:nk]' type='color' />
           </strip>
@@ -6518,7 +6515,7 @@
       </viewpoint>
       <simple-id uuid='{7FACB485-A8BC-4DBD-A6F5-95CC9FEB7495}' />
     </window>
-    <window class='dashboard' maximized='true' name='Kunden und Marketing' tab-color='#4f779a'>
+    <window class='dashboard' name='Kunden und Marketing' tab-color='#4f779a'>
       <viewpoints>
         <viewpoint name='Bestellungen pro Kunde'>
           <zoom type='entire-view' />
@@ -6533,10 +6530,10 @@
           <zoom type='entire-view' />
         </viewpoint>
       </viewpoints>
-      <active id='16' />
+      <active id='-1' />
       <simple-id uuid='{107623BE-CB39-4B77-89A2-99D666F5E6D7}' />
     </window>
-    <window class='dashboard' name='jizha_poruch: Ergebnisse 2024–2025' tab-color='#f66273'>
+    <window class='dashboard' maximized='true' name='jizha_poruch: Ergebnisse 2024–2025' tab-color='#f66273'>
       <viewpoints />
       <active id='5' />
       <simple-id uuid='{26C289DC-F42A-450F-B886-7AB1CBA432EA}' />
